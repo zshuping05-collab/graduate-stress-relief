@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研究生沉浸式解压乐园 💖✨🎮</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #1e0533 0%, #330867 25%, #30cfd0 50%, #330867 75%, #1e0533 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            overflow: hidden;
+            position: relative;
+            font-family: "Microsoft YaHei", sans-serif;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><text y="28" font-size="28">💖</text></svg>'), auto;
+            transition: background 1s ease;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 主题元素容器 */
+        #themeElements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 森林主题 - 树木 */
+        .tree {
+            position: absolute;
+            font-size: 80px;
+            animation: treeWave 4s ease-in-out infinite;
+            user-select: none;
+        }
+
+        @keyframes treeWave {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        /* 森林主题 - 鸟 */
+        .bird {
+            position: absolute;
+            font-size: 30px;
+            animation: birdFly 15s linear infinite;
+            user-select: none;
+        }
+
+        @keyframes birdFly {
+            0% {
+                left: -50px;
+                transform: translateY(0);
+            }
+            25% {
+                transform: translateY(-30px);
+            }
+            50% {
+                transform: translateY(0);
+            }
+            75% {
+                transform: translateY(-20px);
+            }
+            100% {
+                left: 110%;
+                transform: translateY(0);
+            }
+        }
+
+        /* 海洋主题 - 鱼 */
+        .fish {
+            position: absolute;
+            font-size: 40px;
+            animation: fishSwim 20s ease-in-out infinite;
+            user-select: none;
+        }
+
+        @keyframes fishSwim {
+            0% {
+                left: -50px;
+                transform: translateY(0) scaleX(1);
+            }
+            25% {
+                transform: translateY(-50px) scaleX(1);
+            }
+            50% {
+                left: 110%;
+                transform: translateY(0) scaleX(1);
+            }
+            51% {
+                transform: scaleX(-1);
+            }
+            75% {
+                transform: translateY(-30px) scaleX(-1);
+            }
+            100% {
+                left: -50px;
+                transform: translateY(0) scaleX(-1);
+            }
+        }
+
+        /* 海洋主题 - 水波 */
+        .wave {
+            position: absolute;
+            width: 100%;
+            height: 150px;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,150,255,0.3), transparent);
+            animation: waveMove 3s ease-in-out infinite;
+        }
+
+        @keyframes waveMove {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(30px); }
+        }
+
+        /* 日落主题 - 太阳 */
+        .sun {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffff00, #ff6600);
+            box-shadow: 0 0 50px rgba(255,150,0,0.8);
+            animation: sunPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes sunPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 50px rgba(255,150,0,0.8); }
+            50% { transform: scale(1.1); box-shadow: 0 0 80px rgba(255,150,0,1); }
+        }
+
+        /* 日落主题 - 云朵 */
+        .cloud {
+            position: absolute;
+            font-size: 60px;
+            animation: cloudFloat 30s linear infinite;
+            opacity: 0.7;
+            user-select: none;
+        }
+
+        @keyframes cloudFloat {
+            0% { left: -100px; }
+            100% { left: 110%; }
+        }
+
+        /* 星河主题 - 行星 */
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            animation: planetOrbit 20s linear infinite;
+        }
+
+        @keyframes planetOrbit {
+            0% { transform: rotate(0deg) translateX(200px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(200px) rotate(-360deg); }
+        }
+
+        /* 星河主题 - 星云 */
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(30px);
+            animation: nebulaGlow 5s ease-in-out infinite;
+        }
+
+        @keyframes nebulaGlow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.2); }
+        }
+
+        #stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        #explosionContainer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .heart-particle {
+            position: absolute;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 999;
+            animation: heartFloat 2s ease-out forwards;
+            user-select: none;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(0.3) rotate(45deg);
+            }
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            animation: bubbleRise linear forwards;
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.3), 0 0 20px currentColor;
+        }
+
+        @keyframes bubbleRise {
+            0% {
+                opacity: 0.8;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) scale(1.5);
+            }
+        }
+
+        .rainbow-drop {
+            position: absolute;
+            width: 3px;
+            height: 40px;
+            pointer-events: none;
+            z-index: 2;
+            animation: rainFall linear forwards;
+            border-radius: 50%;
+        }
+
+        @keyframes rainFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh);
+            }
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 50px;
+            cursor: grab;
+            z-index: 6;
+            pointer-events: auto;
+            animation: floatEmoji 4s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+            user-select: none;
+        }
+
+        .floating-emoji:active {
+            cursor: grabbing;
+        }
+
+        @keyframes floatEmoji {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        .motivational-text {
+            position: fixed;
+            bottom: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            padding: 15px 30px;
+            color: #fff;
+            font-size: 20px;
+            z-index: 10;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255,255,255,0.3);
+            animation: textPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes textPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+        }
+
+        #musicVisualizer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            z-index: 1;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 0 20px;
+            pointer-events: none;
+        }
+
+        .visualizer-bar {
+            width: 8px;
+            background: linear-gradient(to top, #ff00ff, #00ffff);
+            border-radius: 5px 5px 0 0;
+            animation: barPulse 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes barPulse {
+            0% { height: 20px; }
+            100% { height: 80px; }
+        }
+
+        #themeToggle {
+            position: fixed;
+            top: 60px;
+            left: 20px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            padding: 10px;
+            z-index: 10;
+            color: #fff;
+            font-size: 14px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .theme-btn {
+            display: block;
+            width: 100%;
+            padding: 8px 15px;
+            margin: 5px 0;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .theme-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .barrage {
+            position: absolute;
+            white-space: nowrap;
+            color: #fff;
+            opacity: 0.95;
+            text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 2;
+            font-weight: bold;
+            animation: barrageShake 0.5s ease-in-out infinite;
+        }
+
+        @keyframes barrageShake {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .balloon {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 6;
+            animation: balloonFloat 3s ease-in-out infinite;
+            /* 增加光泽感：内发光 + 高光 + 外发光 */
+            box-shadow:
+                inset -15px -15px 30px rgba(0,0,0,0.15),
+                inset 15px 15px 30px rgba(255,255,255,0.4),
+                0 0 25px currentColor,
+                0 5px 15px rgba(0,0,0,0.3);
+            pointer-events: auto;
+            position: relative;
+        }
+
+        /* 气球高光效果 */
+        .balloon::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 20px;
+            height: 25px;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.8), transparent);
+            border-radius: 50%;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            width: 2px;
+            height: 35px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.8), rgba(255,255,255,0.3));
+            transform: translateX(-50%);
+        }
+
+        @keyframes balloonFloat {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        #whackMoleGame {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.95);
+            border: 3px solid #ff6600;
+            border-radius: 15px;
+            padding: 20px;
+            z-index: 100;
+            display: none;
+            box-shadow: 0 0 30px rgba(255,102,0,0.5);
+        }
+
+        #moleGrid {
+            display: grid;
+            grid-template-columns: repeat(3, 120px);
+            grid-template-rows: repeat(3, 120px);
+            gap: 15px;
+            margin: 20px 0 30px 0;  /* 增加底部间距，避免按钮被遮挡 */
+        }
+
+        .mole-hole {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, #654321 0%, #3d2812 100%);
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            box-shadow: inset 0 5px 15px rgba(0,0,0,0.8);
+        }
+
+        .mole {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff6600;
+            border-radius: 50%;
+            transition: bottom 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 0 15px rgba(255,102,0,0.8);
+        }
+
+        .mole.active {
+            bottom: 10px;
+        }
+
+        .wish-meteor {
+            position: absolute;
+            width: 4px;
+            height: 100px;
+            background: linear-gradient(to bottom, rgba(255,255,255,1), transparent);
+            border-radius: 50%;
+            z-index: 3;
+            cursor: pointer;
+            pointer-events: auto;
+            animation: meteorFall 3s linear forwards;
+            box-shadow: 0 0 10px rgba(255,255,255,0.8);
+        }
+
+        @keyframes meteorFall {
+            0% {
+                transform: translateY(0) translateX(0) rotate(45deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) translateX(100px) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        #wishModal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 3px solid #fff;
+            border-radius: 20px;
+            padding: 30px;
+            z-index: 200;
+            color: #fff;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(102,126,234,0.8);
+            transition: transform 0.3s ease;
+        }
+
+        #wishModal.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        #wishModal h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        #wishModal input {
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        #wishModal button {
+            padding: 10px 30px;
+            font-size: 16px;
+            background: #fff;
+            color: #667eea;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+
+        #wishModal button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+
+        .paper, .stress-word, .toxic-toast, .achievement, .bottle, .glass-shard {
+            /* 简化样式,保留之前的定义 */
+        }
+
+        #fireworksContainer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+        }
+
+        #snakeGameContainer, #gameMenu, #scoreBoard, #rainbowTitle, #subtitle, #closeBtn, #audioBtn {
+            /* 保留之前的样式定义 */
+        }
+
+        .paper {
+            position: absolute;
+            width: 100px;
+            height: 140px;
+            background: #fff;
+            border: 2px solid #ccc;
+            cursor: pointer;
+            z-index: 6;
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            padding: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .stress-word {
+            position: absolute;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 6;
+            pointer-events: auto;
+            transition: all 0.3s;
+            text-shadow: 0 0 10px currentColor;
+        }
+
+        .toxic-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: rgba(0,0,0,0.9);
+            border: 2px solid #ff0066;
+            border-radius: 15px;
+            padding: 20px 30px;
+            color: #ff0066;
+            font-size: 18px;
+            font-weight: bold;
+            z-index: 150;
+            box-shadow: 0 0 30px rgba(255,0,102,0.5);
+            animation: toastSlide 4s ease-in-out forwards;
+            text-align: center;
+            max-width: 500px;
+        }
+
+        @keyframes toastSlide {
+            0% { transform: translateX(-50%) translateY(-100px); opacity: 0; }
+            10% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            90% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            100% { transform: translateX(-50%) translateY(-100px); opacity: 0; }
+        }
+
+        .achievement {
+            position: fixed;
+            top: 50%;
+            right: -300px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border: 3px solid #ff8c00;
+            border-radius: 10px;
+            padding: 20px;
+            width: 280px;
+            z-index: 150;
+            box-shadow: 0 0 30px rgba(255,215,0,0.8);
+            animation: achievementSlide 4s ease-in-out forwards;
+        }
+
+        @keyframes achievementSlide {
+            0% { right: -300px; }
+            10% { right: 20px; }
+            90% { right: 20px; }
+            100% { right: -300px; }
+        }
+
+        .bottle {
+            position: absolute;
+            width: 50px;
+            height: 100px;
+            cursor: grab;
+            z-index: 6;
+            pointer-events: auto;
+            background: transparent;
+        }
+
+        /* 瓶身 */
+        .bottle::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 75px;
+            background: linear-gradient(to right,
+                #5d4e37 0%,
+                #8B7355 15%,
+                #a89378 30%,
+                #8B7355 50%,
+                #6d5c47 85%,
+                #5d4e37 100%);
+            border-radius: 0 0 8px 8px;
+            box-shadow:
+                inset -3px 0 8px rgba(0,0,0,0.4),
+                inset 3px 0 8px rgba(255,255,255,0.2),
+                0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        /* 瓶颈 */
+        .bottle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(to right, #654321, #8B7355, #654321);
+            border-radius: 4px 4px 0 0;
+            box-shadow:
+                inset -2px 0 5px rgba(0,0,0,0.3),
+                inset 2px 0 5px rgba(255,255,255,0.2);
+            z-index: 1;
+        }
+
+        .bottle.grabbed {
+            cursor: grabbing;
+            transform: rotate(20deg);
+        }
+
+        .glass-shard {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(135deg, rgba(139,69,19,0.8), rgba(101,67,33,0.6));
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        #snakeGameContainer {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.9);
+            border: 3px solid #00ff00;
+            border-radius: 10px;
+            padding: 20px;
+            z-index: 100;
+            display: none;
+            box-shadow: 0 0 30px rgba(0,255,0,0.5);
+        }
+
+        #snakeCanvas {
+            border: 2px solid #00ff00;
+            background: #001a00;
+        }
+
+        #snakeScore {
+            color: #00ff00;
+            font-size: 20px;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #gameMenu {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            padding: 15px;
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .game-btn {
+            display: block;
+            width: 100%;
+            padding: 10px 20px;
+            margin: 5px 0;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 5px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .game-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        #scoreBoard {
+            position: fixed;
+            top: 60px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            border: 2px solid rgba(255,215,0,0.5);
+            border-radius: 10px;
+            padding: 15px;
+            color: #FFD700;
+            font-size: 16px;
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(255,215,0,0.3);
+        }
+
+        .score-item {
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        #rainbowTitle {
+            position: fixed;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            font-weight: bold;
+            z-index: 5;
+            background: linear-gradient(90deg, #FF3333, #FFCC33, #33FF57, #3399FF, #CC33FF, #FF3333);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbowFlow 3s linear infinite, titlePulse 2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rainbowFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        #subtitle {
+            position: fixed;
+            top: 55%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+            color: #fff;
+            z-index: 5;
+            opacity: 0.8;
+            animation: subtitleBlink 1.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes subtitleBlink {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.3; }
+        }
+
+        #closeBtn {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            width: 35px;
+            height: 35px;
+            background-color: rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        #closeBtn:hover {
+            background-color: rgba(255,0,0,0.7);
+            color: #fff;
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        #audioBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        #audioBtn:hover {
+            background-color: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
+        body.shake {
+            animation: screenShake 0.5s ease-in-out;
+        }
+
+        @keyframes screenShake {
+            0%, 100% { transform: translate(0, 0); }
+            10%, 30%, 50%, 70%, 90% { transform: translate(-5px, 5px); }
+            20%, 40%, 60%, 80% { transform: translate(5px, -5px); }
+        }
+
+        .game-title {
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        #moleGameInfo {
+            color: #fff;
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .close-game-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,0,0,0.8);
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-game-btn:hover {
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        .achievement-title {
+            color: #ff8c00;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .achievement-content {
+            color: #333;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .achievement-icon {
+            font-size: 50px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="stars"></div>
+    <div id="explosionContainer"></div>
+    <div id="fireworksContainer"></div>
+    <div id="themeElements"></div>
+
+    <div id="musicVisualizer"></div>
+    <div class="motivational-text" id="motivationalText">加载中...</div>
+
+    <div id="themeToggle">
+        <div style="color:#fff; font-weight:bold; margin-bottom:10px; text-align:center;">🎨 主题</div>
+        <button class="theme-btn" onclick="changeTheme('dream')">💖 梦幻</button>
+        <button class="theme-btn" onclick="changeTheme('ocean')">🌊 海洋</button>
+        <button class="theme-btn" onclick="changeTheme('sunset')">🌅 日落</button>
+        <button class="theme-btn" onclick="changeTheme('forest')">🌲 森林</button>
+        <button class="theme-btn" onclick="changeTheme('galaxy')">🌌 星河</button>
+    </div>
+
+    <div id="rainbowTitle">研究生沉浸式解压乐园</div>
+    <div id="subtitle">真实烟花音效 🎆 主题元素 🌲🐟☀️</div>
+
+    <div id="scoreBoard">
+        <div class="score-item"><span>气球爆破:</span><span id="balloonScore">0</span></div>
+        <div class="score-item"><span>瓶子粉碎:</span><span id="bottleScore">0</span></div>
+        <div class="score-item"><span>贪吃蛇:</span><span id="snakeScoreDisplay">0</span></div>
+        <div class="score-item"><span>打地鼠:</span><span id="moleScoreDisplay">0</span></div>
+    </div>
+
+    <div id="gameMenu">
+        <div class="game-title">🎮 游戏菜单</div>
+        <button class="game-btn" onclick="spawnBalloons()">🎈 生成气球</button>
+        <button class="game-btn" onclick="spawnBottles()">🍾 生成瓶子</button>
+        <button class="game-btn" onclick="toggleSnakeGame()">🐍 贪吃蛇</button>
+        <button class="game-btn" onclick="toggleMoleGame()">🔨 打地鼠</button>
+        <button class="game-btn" onclick="launchFireworks()">🎆 放烟花</button>
+        <button class="game-btn" onclick="spawnPapers()">📄 撕论文</button>
+        <button class="game-btn" onclick="spawnStressWall()">💥 砸文字</button>
+        <button class="game-btn" onclick="spawnWishMeteor()">🌠 许愿</button>
+        <button class="game-btn" onclick="spawnRainbow()">🌈 彩虹雨</button>
+    </div>
+
+    <div id="snakeGameContainer">
+        <button class="close-game-btn" onclick="toggleSnakeGame()">×</button>
+        <canvas id="snakeCanvas" width="400" height="400"></canvas>
+        <div id="snakeScore">得分: 0 | 方向键控制 | ESC退出</div>
+    </div>
+
+    <div id="whackMoleGame">
+        <button class="close-game-btn" onclick="toggleMoleGame()">×</button>
+        <div class="game-title">🔨 打地鼠 - 发泄对导师的不满!</div>
+        <div id="moleGameInfo">得分: <span id="moleScore">0</span> | 时间: <span id="moleTime">30</span>s</div>
+        <div id="moleGrid"></div>
+        <button class="game-btn" onclick="startMoleGame()">开始游戏</button>
+    </div>
+
+    <div id="wishModal">
+        <h2>✨ 对着流星许愿 ✨</h2>
+        <p>说出你的心愿吧！</p>
+        <input type="text" id="wishInput" placeholder="输入你的愿望..." maxlength="50">
+        <br>
+        <button onclick="makeWish()">许愿</button>
+        <button onclick="closeWishModal()">取消</button>
+    </div>
+
+    <button id="closeBtn">×</button>
+    <button id="audioBtn" title="点击切换音乐">🔊</button>
+
+    <script>
+        // ==================== 全局变量 ====================
+        let balloonScore = 0;
+        let bottleScore = 0;
+        let snakeScore = 0;
+        let moleScore = 0;
+        let totalClicks = 0;
+        let audioPlaying = false;
+        let bgAudio = null;
+        let currentTheme = 'dream';
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        const motivationalQuotes = [
+            "坚持下去，毕业的曙光就在前方！✨",
+            "每一次实验失败，都是向成功迈进的一步！💪",
+            "你已经比昨天的自己更强了！🌟",
+            "导师催稿只是因为看好你的潜力！📚",
+            "熬过这段时光，你会感谢现在拼搏的自己！🔥",
+            "科研之路虽难，但你从未停下脚步！🚀",
+            "论文被拒不可怕，可怕的是放弃修改！💡",
+            "每个研究生都是潜在的科研巨星！⭐",
+            "今天的努力，是明天的骄傲！🎓",
+            "相信自己，你一定能顺利毕业！🎉"
+        ];
+
+        const toxicQuotes = [
+            "论文被拒是常态，接受才是偶然！🙃",
+            "睡觉是奢侈品，熬夜才是研究生标配！😴",
+            "导师说的'快了'，可能还有一年！⏰",
+            "实验失败不可怕，可怕的是还要重做！💀"
+        ];
+
+        const achievements = [
+            { id: 'click10', threshold: 10, icon: '🎉', title: '初来乍到', desc: '点击了10次' },
+            { id: 'balloon10', threshold: 10, icon: '🎈', title: '气球杀手', desc: '爆破10个气球' },
+            { id: 'bottle5', threshold: 5, icon: '🍾', title: '摔瓶达人', desc: '摔碎5个瓶子' },
+            { id: 'firework', threshold: 1, icon: '🎆', title: '烟花爱好者', desc: '放了第一次烟花' }
+        ];
+        let unlockedAchievements = [];
+
+        // ==================== 真实烟花音效 ====================
+        function playRealisticFireworkSound() {
+            // 使用真实的烟花音效
+            const fireworkAudio = new Audio();
+            // 使用免费的烟花爆炸音效
+            fireworkAudio.src = "https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3";
+            fireworkAudio.volume = 0.4;
+            fireworkAudio.play().catch(err => console.log("烟花音效播放失败"));
+        }
+
+        function playPopSound() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            oscillator.frequency.value = 800;
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.2);
+        }
+
+        function playSmashSound() {
+            // 玻璃破碎音效
+            const glassBreakAudio = new Audio();
+            glassBreakAudio.src = "https://assets.mixkit.co/active_storage/sfx/2401/2401-preview.mp3";
+            glassBreakAudio.volume = 0.5;
+            glassBreakAudio.play().catch(err => console.log("玻璃破碎音效播放失败"));
+        }
+
+        function playPaperTearSound() {
+            // 撕纸音效
+            const paperAudio = new Audio();
+            paperAudio.src = "https://assets.mixkit.co/active_storage/sfx/2418/2418-preview.mp3";
+            paperAudio.volume = 0.4;
+            paperAudio.play().catch(err => console.log("撕纸音效播放失败"));
+        }
+
+        function playHammerSound() {
+            // 锤子敲击音效
+            const hammerAudio = new Audio();
+            hammerAudio.src = "https://assets.mixkit.co/active_storage/sfx/2408/2408-preview.mp3";
+            hammerAudio.volume = 0.5;
+            hammerAudio.play().catch(err => console.log("锤子音效播放失败"));
+        }
+
+        function playHitSound() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            oscillator.frequency.value = 600;
+            gainNode.gain.setValueAtTime(0.4, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.15);
+        }
+
+        // ==================== 主题切换系统 ====================
+        const themes = {
+            dream: {
+                bg: 'linear-gradient(135deg, #1e0533 0%, #330867 25%, #30cfd0 50%, #330867 75%, #1e0533 100%)',
+                elements: []
+            },
+            ocean: {
+                bg: 'linear-gradient(135deg, #001f3f 0%, #0074D9 25%, #7FDBFF 50%, #0074D9 75%, #001f3f 100%)',
+                elements: ['fish', 'wave']
+            },
+            sunset: {
+                bg: 'linear-gradient(135deg, #ff0844 0%, #ffb199 25%, #ff6b6b 50%, #ffb199 75%, #ff0844 100%)',
+                elements: ['sun', 'cloud']
+            },
+            forest: {
+                bg: 'linear-gradient(135deg, #0f2027 0%, #203a43 25%, #2c5364 50%, #203a43 75%, #0f2027 100%)',
+                elements: ['tree', 'bird']
+            },
+            galaxy: {
+                bg: 'linear-gradient(135deg, #000000 0%, #1a0033 25%, #330066 50%, #1a0033 75%, #000000 100%)',
+                elements: ['planet', 'nebula']
+            }
+        };
+
+        function changeTheme(themeName) {
+            currentTheme = themeName;
+            const theme = themes[themeName];
+            document.body.style.background = theme.bg;
+            document.body.style.backgroundSize = '400% 400%';
+
+            // 清除旧元素
+            const container = document.getElementById('themeElements');
+            container.innerHTML = '';
+
+            // 添加主题元素
+            if (theme.elements.includes('tree')) {
+                const trees = ['🌲', '🌳', '🌴'];
+                for (let i = 0; i < 6; i++) {
+                    const tree = document.createElement('div');
+                    tree.className = 'tree';
+                    tree.textContent = trees[Math.floor(Math.random() * trees.length)];
+                    tree.style.left = `${i * 18 + 5}%`;
+                    tree.style.bottom = '0';
+                    tree.style.animationDelay = `${i * 0.3}s`;
+                    container.appendChild(tree);
+                }
+            }
+
+            if (theme.elements.includes('bird')) {
+                setInterval(() => {
+                    if (currentTheme === 'forest') {
+                        const bird = document.createElement('div');
+                        bird.className = 'bird';
+                        bird.textContent = ['🐦', '🕊️', '🦅'][Math.floor(Math.random() * 3)];
+                        bird.style.top = `${20 + Math.random() * 40}%`;
+                        container.appendChild(bird);
+                        setTimeout(() => {
+                            if (container.contains(bird)) container.removeChild(bird);
+                        }, 15000);
+                    }
+                }, 5000);
+            }
+
+            if (theme.elements.includes('fish')) {
+                setInterval(() => {
+                    if (currentTheme === 'ocean') {
+                        const fish = document.createElement('div');
+                        fish.className = 'fish';
+                        fish.textContent = ['🐟', '🐠', '🐡', '🦈', '🐬'][Math.floor(Math.random() * 5)];
+                        fish.style.top = `${20 + Math.random() * 60}%`;
+                        fish.style.animationDuration = `${15 + Math.random() * 10}s`;
+                        container.appendChild(fish);
+                        setTimeout(() => {
+                            if (container.contains(fish)) container.removeChild(fish);
+                        }, 25000);
+                    }
+                }, 4000);
+            }
+
+            if (theme.elements.includes('wave')) {
+                const wave = document.createElement('div');
+                wave.className = 'wave';
+                container.appendChild(wave);
+            }
+
+            if (theme.elements.includes('sun')) {
+                const sun = document.createElement('div');
+                sun.className = 'sun';
+                sun.style.right = '10%';
+                sun.style.top = '15%';
+                container.appendChild(sun);
+            }
+
+            if (theme.elements.includes('cloud')) {
+                setInterval(() => {
+                    if (currentTheme === 'sunset') {
+                        const cloud = document.createElement('div');
+                        cloud.className = 'cloud';
+                        cloud.textContent = ['☁️', '⛅', '🌥️'][Math.floor(Math.random() * 3)];
+                        cloud.style.top = `${10 + Math.random() * 30}%`;
+                        cloud.style.animationDuration = `${25 + Math.random() * 10}s`;
+                        container.appendChild(cloud);
+                        setTimeout(() => {
+                            if (container.contains(cloud)) container.removeChild(cloud);
+                        }, 35000);
+                    }
+                }, 6000);
+            }
+
+            if (theme.elements.includes('planet')) {
+                const planets = [
+                    { color: '#ff6b6b', size: 60 },
+                    { color: '#4ecdc4', size: 40 },
+                    { color: '#ffe66d', size: 50 }
+                ];
+                planets.forEach((p, i) => {
+                    const planet = document.createElement('div');
+                    planet.className = 'planet';
+                    planet.style.width = `${p.size}px`;
+                    planet.style.height = `${p.size}px`;
+                    planet.style.background = p.color;
+                    planet.style.left = '50%';
+                    planet.style.top = '50%';
+                    planet.style.animationDelay = `${i * 7}s`;
+                    planet.style.animationDuration = `${20 + i * 5}s`;
+                    container.appendChild(planet);
+                });
+            }
+
+            if (theme.elements.includes('nebula')) {
+                const colors = ['#ff00ff', '#00ffff', '#ff6600'];
+                colors.forEach((color, i) => {
+                    const nebula = document.createElement('div');
+                    nebula.className = 'nebula';
+                    nebula.style.width = '200px';
+                    nebula.style.height = '200px';
+                    nebula.style.background = color;
+                    nebula.style.left = `${20 + i * 30}%`;
+                    nebula.style.top = `${20 + i * 15}%`;
+                    nebula.style.animationDelay = `${i * 2}s`;
+                    container.appendChild(nebula);
+                });
+            }
+
+            launchFireworks();
+        }
+
+        // ==================== 星空背景 ====================
+        const createStars = () => {
+            const starsContainer = document.getElementById("stars");
+            const starCount = 300;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement("div");
+                star.style.position = "absolute";
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                const size = 1 + Math.random() * 3;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                const opacity = 0.3 + Math.random() * 0.7;
+                const hue = Math.random() * 60 + 200;
+                star.style.backgroundColor = `hsla(${hue}, 100%, 80%, ${opacity})`;
+                star.style.borderRadius = "50%";
+                star.style.boxShadow = `0 0 ${size * 2}px ${star.style.backgroundColor}`;
+                const duration = 15 + Math.random() * 35;
+                star.style.animation = `starFlow ${duration}s ease-in-out infinite`;
+                star.style.animationDelay = `${Math.random() * duration}s`;
+                starsContainer.appendChild(star);
+            }
+
+            const style = document.createElement("style");
+            style.textContent = `
+                @keyframes starFlow {
+                    0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+                    50% { transform: translateY(-60px) translateX(40px); opacity: 1; }
+                    100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+                }
+            `;
+            document.head.appendChild(style);
+        };
+
+        // ==================== 爱心鼠标拖尾 ====================
+        const hearts = ['💖', '💗', '💓', '💕', '💝', '❤️', '💜', '💙', '💚', '💛'];
+        let lastHeartTime = 0;
+
+        document.addEventListener("mousemove", (e) => {
+            const now = Date.now();
+            if (now - lastHeartTime < 100) return;
+            lastHeartTime = now;
+
+            const heart = document.createElement("div");
+            heart.className = "heart-particle";
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = `${e.clientX - 10}px`;
+            heart.style.top = `${e.clientY - 10}px`;
+            heart.style.fontSize = `${15 + Math.random() * 15}px`;
+
+            document.body.appendChild(heart);
+            setTimeout(() => {
+                if (document.body.contains(heart)) document.body.removeChild(heart);
+            }, 2000);
+        });
+
+        // ==================== 彩色气泡上升 ====================
+        function createBubbles() {
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const bubble = document.createElement("div");
+                    bubble.className = "bubble";
+                    const size = 30 + Math.random() * 70;
+                    bubble.style.width = `${size}px`;
+                    bubble.style.height = `${size}px`;
+                    bubble.style.left = `${Math.random() * 100}%`;
+                    bubble.style.bottom = `-${size}px`;
+                    const hue = Math.random() * 360;
+                    bubble.style.background = `radial-gradient(circle at 30% 30%, hsla(${hue}, 100%, 70%, 0.8), hsla(${hue}, 100%, 50%, 0.3))`;
+                    bubble.style.color = `hsla(${hue}, 100%, 60%, 1)`;
+                    const duration = 5 + Math.random() * 5;
+                    bubble.style.animationDuration = `${duration}s`;
+
+                    document.body.appendChild(bubble);
+                    setTimeout(() => {
+                        if (document.body.contains(bubble)) document.body.removeChild(bubble);
+                    }, duration * 1000);
+                }
+            }, 500);
+        }
+
+        // ==================== 彩虹雨 ====================
+        function spawnRainbow() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const drop = document.createElement("div");
+                    drop.className = "rainbow-drop";
+                    drop.style.left = `${Math.random() * 100}%`;
+                    drop.style.top = `-50px`;
+                    const hue = Math.random() * 360;
+                    drop.style.background = `linear-gradient(to bottom, hsla(${hue}, 100%, 60%, 1), hsla(${hue}, 100%, 60%, 0))`;
+                    const duration = 1 + Math.random() * 2;
+                    drop.style.animationDuration = `${duration}s`;
+
+                    document.body.appendChild(drop);
+                    setTimeout(() => {
+                        if (document.body.contains(drop)) document.body.removeChild(drop);
+                    }, duration * 1000);
+                }, i * 50);
+            }
+        }
+
+        // ==================== 悬浮表情包 ====================
+        function createFloatingEmojis() {
+            const emojis = ['😭', '😤', '😱', '😴', '💀', '🔥', '💻', '📚', '☕', '🎓'];
+            for (let i = 0; i < 5; i++) {
+                const emoji = document.createElement("div");
+                emoji.className = "floating-emoji";
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = `${10 + Math.random() * 80}%`;
+                emoji.style.top = `${10 + Math.random() * 70}%`;
+
+                let isDragging = false;
+                let offsetX, offsetY;
+
+                emoji.addEventListener("mousedown", (e) => {
+                    isDragging = true;
+                    offsetX = e.clientX - emoji.offsetLeft;
+                    offsetY = e.clientY - emoji.offsetTop;
+                });
+
+                document.addEventListener("mousemove", (e) => {
+                    if (isDragging) {
+                        emoji.style.left = `${e.clientX - offsetX}px`;
+                        emoji.style.top = `${e.clientY - offsetY}px`;
+                    }
+                });
+
+                document.addEventListener("mouseup", () => {
+                    isDragging = false;
+                });
+
+                document.body.appendChild(emoji);
+            }
+        }
+
+        // ==================== 励志语录打字机 ====================
+        let quoteIndex = 0;
+        function updateMotivationalText() {
+            const textElement = document.getElementById("motivationalText");
+            textElement.textContent = motivationalQuotes[quoteIndex];
+            quoteIndex = (quoteIndex + 1) % motivationalQuotes.length;
+        }
+
+        setInterval(updateMotivationalText, 8000);
+
+        // ==================== 音乐可视化 ====================
+        function createMusicVisualizer() {
+            const visualizer = document.getElementById("musicVisualizer");
+            for (let i = 0; i < 50; i++) {
+                const bar = document.createElement("div");
+                bar.className = "visualizer-bar";
+                bar.style.animationDelay = `${i * 0.05}s`;
+                bar.style.animationDuration = `${0.3 + Math.random() * 0.5}s`;
+                visualizer.appendChild(bar);
+            }
+        }
+
+        // ==================== 成就系统 ====================
+        function checkAchievement(type, value) {
+            let achievement = null;
+            if (type === 'click' && value === 10) achievement = achievements.find(a => a.id === 'click10');
+            else if (type === 'balloon' && value === 10) achievement = achievements.find(a => a.id === 'balloon10');
+            else if (type === 'bottle' && value === 5) achievement = achievements.find(a => a.id === 'bottle5');
+            else if (type === 'firework') achievement = achievements.find(a => a.id === 'firework');
+
+            if (achievement && !unlockedAchievements.includes(achievement.id)) {
+                unlockedAchievements.push(achievement.id);
+                showAchievement(achievement);
+            }
+        }
+
+        function showAchievement(achievement) {
+            const div = document.createElement('div');
+            div.className = 'achievement';
+            div.innerHTML = `
+                <div class="achievement-icon">${achievement.icon}</div>
+                <div class="achievement-title">🏆 ${achievement.title}</div>
+                <div class="achievement-content">${achievement.desc}</div>
+            `;
+            document.body.appendChild(div);
+            setTimeout(() => document.body.removeChild(div), 4000);
+        }
+
+        function showToxicQuote() {
+            const quote = toxicQuotes[Math.floor(Math.random() * toxicQuotes.length)];
+            const toast = document.createElement('div');
+            toast.className = 'toxic-toast';
+            toast.textContent = quote;
+            document.body.appendChild(toast);
+            setTimeout(() => document.body.removeChild(toast), 4000);
+        }
+
+        // ==================== 气球游戏 ====================
+        function spawnBalloons() {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => createBalloon(), i * 300);
+            }
+        }
+
+        function createBalloon() {
+            const balloon = document.createElement("div");
+            balloon.className = "balloon";
+            const colors = ["#FF3333", "#FFCC33", "#33FF57", "#3399FF", "#CC33FF", "#FF66FF"];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.backgroundColor = color;
+            balloon.style.left = `${Math.random() * (window.innerWidth - 70)}px`;
+            balloon.style.bottom = `-100px`;
+
+            document.body.appendChild(balloon);
+
+            const duration = 8 + Math.random() * 4;
+            balloon.style.transition = `bottom ${duration}s linear`;
+            setTimeout(() => balloon.style.bottom = `${window.innerHeight + 100}px`, 100);
+
+            balloon.addEventListener("click", (e) => {
+                e.stopPropagation();
+                popBalloon(balloon);
+            });
+
+            setTimeout(() => {
+                if (document.body.contains(balloon)) document.body.removeChild(balloon);
+            }, duration * 1000 + 200);
+        }
+        function popBalloon(balloon) {
+            const rect = balloon.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement("div");
+                particle.style.position = "absolute";
+                particle.style.width = "8px";
+                particle.style.height = "8px";
+                particle.style.borderRadius = "50%";
+                particle.style.backgroundColor = balloon.style.backgroundColor;
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                particle.style.pointerEvents = "none";
+                particle.style.zIndex = "10";
+
+                const angle = (i / 20) * Math.PI * 2;
+                const distance = 50 + Math.random() * 100;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+
+                particle.style.transition = "all 0.8s ease-out";
+                document.body.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.style.transform = `translate(${tx}px, ${ty}px)`;
+                    particle.style.opacity = "0";
+                }, 10);
+
+                setTimeout(() => {
+                    if (document.body.contains(particle)) document.body.removeChild(particle);
+                }, 800);
+            }
+
+            document.body.removeChild(balloon);
+            balloonScore++;
+            document.getElementById("balloonScore").textContent = balloonScore;
+            checkAchievement('balloon', balloonScore);
+            playPopSound();
+        }
+
+        // ==================== 瓶子游戏 ====================
+        function spawnBottles() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createBottle(), i * 500);
+            }
+        }
+
+        function createBottle() {
+            const bottle = document.createElement("div");
+            bottle.className = "bottle";
+            bottle.style.left = `${50 + Math.random() * (window.innerWidth - 150)}px`;
+            bottle.style.top = `${50 + Math.random() * (window.innerHeight - 200)}px`;
+
+            document.body.appendChild(bottle);
+
+            let isDragging = false;
+            let startX, startY, startMouseX, startMouseY;
+
+            bottle.addEventListener("mousedown", (e) => {
+                isDragging = true;
+                bottle.classList.add("grabbed");
+                startX = bottle.offsetLeft;
+                startY = bottle.offsetTop;
+                startMouseX = e.clientX;
+                startMouseY = e.clientY;
+                bottle.style.transition = "none";
+            });
+
+            document.addEventListener("mousemove", (e) => {
+                if (isDragging) {
+                    const dx = e.clientX - startMouseX;
+                    const dy = e.clientY - startMouseY;
+                    bottle.style.left = `${startX + dx}px`;
+                    bottle.style.top = `${startY + dy}px`;
+                }
+            });
+
+            document.addEventListener("mouseup", (e) => {
+                if (isDragging) {
+                    isDragging = false;
+                    bottle.classList.remove("grabbed");
+                    const dx = e.clientX - startMouseX;
+                    const dy = e.clientY - startMouseY;
+                    const velocity = Math.sqrt(dx * dx + dy * dy);
+
+                    if (velocity > 100) {
+                        smashBottle(bottle);
+                    } else {
+                        bottle.style.transition = "all 0.3s ease";
+                    }
+                }
+            });
+
+            setTimeout(() => {
+                if (document.body.contains(bottle)) document.body.removeChild(bottle);
+            }, 8000);
+        }
+
+        function smashBottle(bottle) {
+            const rect = bottle.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 15; i++) {
+                const shard = document.createElement("div");
+                shard.className = "glass-shard";
+                shard.style.left = `${x}px`;
+                shard.style.top = `${y}px`;
+                shard.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+                const angle = (i / 15) * Math.PI * 2;
+                const distance = 80 + Math.random() * 120;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance + 200;
+
+                shard.style.transition = "all 1s ease-out";
+                document.body.appendChild(shard);
+
+                setTimeout(() => {
+                    shard.style.transform = `translate(${tx}px, ${ty}px) rotate(${Math.random() * 720}deg)`;
+                    shard.style.opacity = "0";
+                }, 10);
+
+                setTimeout(() => {
+                    if (document.body.contains(shard)) document.body.removeChild(shard);
+                }, 1000);
+            }
+
+            document.body.removeChild(bottle);
+            bottleScore++;
+            document.getElementById("bottleScore").textContent = bottleScore;
+            checkAchievement('bottle', bottleScore);
+            document.body.classList.add('shake');
+            setTimeout(() => document.body.classList.remove('shake'), 500);
+            playSmashSound();
+        }
+
+        // ==================== 贪吃蛇游戏（带生命和无敌） ====================
+        let snakeGame = null;
+
+        function toggleSnakeGame() {
+            const container = document.getElementById("snakeGameContainer");
+            if (container.style.display === "none" || !container.style.display) {
+                container.style.display = "block";
+                if (!snakeGame) snakeGame = new SnakeGame();
+                snakeGame.start();
+            } else {
+                container.style.display = "none";
+                if (snakeGame) snakeGame.stop();
+            }
+        }
+
+        class SnakeGame {
+            constructor() {
+                this.canvas = document.getElementById("snakeCanvas");
+                this.ctx = this.canvas.getContext("2d");
+                this.gridSize = 20;
+                this.tileCount = this.canvas.width / this.gridSize;
+                this.reset();
+            }
+
+            reset() {
+                this.snake = [{x: 10, y: 10}];
+                this.dx = 0;
+                this.dy = 0;
+                this.food = this.randomFood();
+                this.score = 0;
+                this.gameRunning = false;
+                this.lives = 3;  // 三条生命
+                this.invincible = false;  // 无敌状态
+                this.invincibleTimer = null;
+            }
+
+            randomFood() {
+                return {
+                    x: Math.floor(Math.random() * this.tileCount),
+                    y: Math.floor(Math.random() * this.tileCount)
+                };
+            }
+
+            start() {
+                this.reset();
+                this.gameRunning = true;
+                this.gameLoop();
+                document.addEventListener("keydown", this.handleKeyPress.bind(this));
+            }
+
+            stop() {
+                this.gameRunning = false;
+                if (this.invincibleTimer) {
+                    clearTimeout(this.invincibleTimer);
+                    this.invincibleTimer = null;
+                }
+            }
+
+            handleKeyPress(e) {
+                if (e.key === "Escape") {
+                    toggleSnakeGame();
+                    return;
+                }
+                if (e.key === "ArrowUp" && this.dy === 0) { this.dx = 0; this.dy = -1; }
+                else if (e.key === "ArrowDown" && this.dy === 0) { this.dx = 0; this.dy = 1; }
+                else if (e.key === "ArrowLeft" && this.dx === 0) { this.dx = -1; this.dy = 0; }
+                else if (e.key === "ArrowRight" && this.dx === 0) { this.dx = 1; this.dy = 0; }
+            }
+
+            gameLoop() {
+                if (!this.gameRunning) return;
+                setTimeout(() => {
+                    this.update();
+                    this.draw();
+                    this.gameLoop();
+                }, 150);
+            }
+
+            update() {
+                if (this.dx === 0 && this.dy === 0) return;
+                const head = {x: this.snake[0].x + this.dx, y: this.snake[0].y + this.dy};
+
+                // 检查边界碰撞（如果不是无敌状态）
+                if (!this.invincible) {
+                    if (head.x < 0 || head.x >= this.tileCount || head.y < 0 || head.y >= this.tileCount) {
+                        this.loseLife();
+                        return;
+                    }
+
+                    // 检查自身碰撞
+                    for (let segment of this.snake) {
+                        if (head.x === segment.x && head.y === segment.y) {
+                            this.loseLife();
+                            return;
+                        }
+                    }
+                }
+
+                this.snake.unshift(head);
+
+                // 吃到食物
+                if (head.x === this.food.x && head.y === this.food.y) {
+                    this.score++;
+                    this.food = this.randomFood();
+                    launchFireworks();
+
+                    // 激活无敌时间（3秒）
+                    this.invincible = true;
+                    if (this.invincibleTimer) clearTimeout(this.invincibleTimer);
+                    this.invincibleTimer = setTimeout(() => {
+                        this.invincible = false;
+                        this.invincibleTimer = null;
+                    }, 3000);
+                } else {
+                    this.snake.pop();
+                }
+
+                this.updateScore();
+            }
+
+            updateScore() {
+                const livesDisplay = "❤️".repeat(this.lives);
+                const invincibleText = this.invincible ? " | ⭐无敌中" : "";
+                document.getElementById("snakeScore").textContent = `得分: ${this.score} | 生命: ${livesDisplay}${invincibleText} | 方向键控制 | ESC退出`;
+            }
+
+            draw() {
+                this.ctx.fillStyle = "#001a00";
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+                // 绘制蛇（无敌时闪烁）
+                this.snake.forEach((segment, index) => {
+                    if (this.invincible && Math.floor(Date.now() / 200) % 2 === 0) {
+                        this.ctx.fillStyle = index === 0 ? "#ffff00" : "#ffcc00";  // 无敌时金色闪烁
+                    } else {
+                        this.ctx.fillStyle = index === 0 ? "#00ff00" : "#00cc00";  // 正常绿色
+                    }
+                    this.ctx.fillRect(
+                        segment.x * this.gridSize + 1,
+                        segment.y * this.gridSize + 1,
+                        this.gridSize - 2,
+                        this.gridSize - 2
+                    );
+                });
+
+                // 绘制食物
+                this.ctx.fillStyle = "#ff0000";
+                this.ctx.fillRect(
+                    this.food.x * this.gridSize + 1,
+                    this.food.y * this.gridSize + 1,
+                    this.gridSize - 2,
+                    this.gridSize - 2
+                );
+            }
+
+            loseLife() {
+                this.lives--;
+
+                if (this.lives > 0) {
+                    // 还有生命，重置位置
+                    alert(`💀 撞墙了！还剩 ${this.lives} 条生命！`);
+                    this.snake = [{x: 10, y: 10}];
+                    this.dx = 0;
+                    this.dy = 0;
+                    // 给3秒无敌时间让玩家准备
+                    this.invincible = true;
+                    if (this.invincibleTimer) clearTimeout(this.invincibleTimer);
+                    this.invincibleTimer = setTimeout(() => {
+                        this.invincible = false;
+                        this.invincibleTimer = null;
+                    }, 3000);
+                    this.updateScore();
+                } else {
+                    // 生命用尽，游戏结束
+                    this.gameOver();
+                }
+            }
+
+            gameOver() {
+                this.gameRunning = false;
+                if (this.invincibleTimer) {
+                    clearTimeout(this.invincibleTimer);
+                    this.invincibleTimer = null;
+                }
+                alert(`游戏结束！最终得分: ${this.score}`);
+                if (this.score > snakeScore) {
+                    snakeScore = this.score;
+                    document.getElementById("snakeScoreDisplay").textContent = snakeScore;
+                }
+                this.reset();
+            }
+        }
+
+        // ==================== 许愿流星 ====================
+        function spawnWishMeteor() {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => createWishMeteor(), i * 800);
+            }
+        }
+
+        function createWishMeteor() {
+            const meteor = document.createElement("div");
+            meteor.className = "wish-meteor";
+            meteor.style.left = `${20 + Math.random() * 60}%`;
+            meteor.style.top = `-100px`;
+            document.body.appendChild(meteor);
+
+            meteor.addEventListener("click", (e) => {
+                e.stopPropagation();
+                document.body.removeChild(meteor);
+                openWishModal();
+                launchFireworks();
+            });
+
+            setTimeout(() => {
+                if (document.body.contains(meteor)) document.body.removeChild(meteor);
+            }, 3000);
+        }
+        function openWishModal() { document.getElementById("wishModal").classList.add("show"); }
+        function closeWishModal() {
+            document.getElementById("wishModal").classList.remove("show");
+            document.getElementById("wishInput").value = "";
+        }
+        function makeWish() {
+            const wish = document.getElementById("wishInput").value.trim();
+            if (wish) {
+                closeWishModal();
+                launchFireworks();
+                setTimeout(() => {
+                    alert(`✨ 你的愿望是：${wish}\n\n愿望已被流星带走！坚持下去，梦想一定会实现！💪`);
+                }, 500);
+            } else {
+                alert("请输入你的愿望！");
+            }
+        }
+
+        function spawnStressWall() {
+            const stressWords = ["DDL", "论文", "实验", "熬夜", "焦虑", "延毕", "组会", "催稿", "数据", "文献"];
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const word = document.createElement("div");
+                    word.className = "stress-word";
+                    word.textContent = stressWords[Math.floor(Math.random() * stressWords.length)];
+                    word.style.left = `${Math.random() * (window.innerWidth - 100)}px`;
+                    word.style.top = `${Math.random() * (window.innerHeight - 100)}px`;
+                    word.style.color = getRandomColor();
+                    document.body.appendChild(word);
+
+                    word.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        smashWord(word);
+                    });
+
+                    setTimeout(() => {
+                        if (document.body.contains(word)) document.body.removeChild(word);
+                    }, 10000);
+                }, i * 200);
+            }
+        }
+
+        function smashWord(word) {
+            const rect = word.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement("div");
+                particle.style.position = "absolute";
+                particle.style.width = "8px";
+                particle.style.height = "8px";
+                particle.style.backgroundColor = word.style.color;
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                particle.style.pointerEvents = "none";
+                particle.style.zIndex = "10";
+
+                const angle = (i / 15) * Math.PI * 2;
+                const distance = 50 + Math.random() * 80;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+
+                particle.style.transition = "all 0.8s ease-out";
+                document.body.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.style.transform = `translate(${tx}px, ${ty}px)`;
+                    particle.style.opacity = "0";
+                }, 10);
+
+                setTimeout(() => {
+                    if (document.body.contains(particle)) document.body.removeChild(particle);
+                }, 800);
+            }
+
+            document.body.removeChild(word);
+            playHammerSound();  // 锤子敲击音效
+            document.body.classList.add('shake');
+            setTimeout(() => document.body.classList.remove('shake'), 500);
+        }
+
+        function spawnPapers() {
+            const paperTypes = ["被拒稿的论文", "导师催的综述", "看不懂的文献", "改了8次的初稿", "查重不过的论文"];
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const paper = document.createElement("div");
+                    paper.className = "paper";
+                    paper.innerHTML = `<span>${paperTypes[Math.floor(Math.random() * paperTypes.length)]}</span>`;
+                    paper.style.left = `${Math.random() * (window.innerWidth - 120)}px`;
+                    paper.style.top = `${Math.random() * (window.innerHeight - 200)}px`;
+                    document.body.appendChild(paper);
+
+                    paper.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        shredPaper(paper);
+                    });
+
+                    setTimeout(() => {
+                        if (document.body.contains(paper)) document.body.removeChild(paper);
+                    }, 12000);
+                }, i * 500);
+            }
+        }
+
+        function shredPaper(paper) {
+            const rect = paper.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 20; i++) {
+                const piece = document.createElement("div");
+                piece.style.position = "absolute";
+                piece.style.width = "15px";
+                piece.style.height = "20px";
+                piece.style.backgroundColor = "#fff";
+                piece.style.border = "1px solid #ccc";
+                piece.style.left = `${x}px`;
+                piece.style.top = `${y}px`;
+                piece.style.pointerEvents = "none";
+                piece.style.zIndex = "10";
+
+                const angle = (i / 20) * Math.PI * 2;
+                const distance = 100 + Math.random() * 150;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+
+                piece.style.transition = "all 1.5s ease-out";
+                document.body.appendChild(piece);
+
+                setTimeout(() => {
+                    piece.style.transform = `translate(${tx}px, ${ty}px) rotate(${Math.random() * 720}deg)`;
+                    piece.style.opacity = "0";
+                }, 10);
+
+                setTimeout(() => {
+                    if (document.body.contains(piece)) document.body.removeChild(piece);
+                }, 1500);
+            }
+
+            document.body.removeChild(paper);
+            playPaperTearSound();  // 撕纸音效
+            showToxicQuote();
+        }
+
+        // 打地鼠游戏
+        let moleGameActive = false;
+        let moleGameTimer = null;
+        let moleTimeLeft = 30;
+        const moleEmojis = ["😤", "😠", "🤬", "👨‍🏫", "😈", "💀", "👹", "👺"];  // 增加更多表情
+
+        function toggleMoleGame() {
+            const container = document.getElementById("whackMoleGame");
+            if (container.style.display === "none" || !container.style.display) {
+                container.style.display = "block";
+                initMoleGrid();
+            } else {
+                container.style.display = "none";
+                stopMoleGame();
+            }
+        }
+
+        function initMoleGrid() {
+            const grid = document.getElementById("moleGrid");
+            grid.innerHTML = "";
+            for (let i = 0; i < 9; i++) {
+                const hole = document.createElement("div");
+                hole.className = "mole-hole";
+                hole.dataset.index = i;
+
+                const mole = document.createElement("div");
+                mole.className = "mole";
+                // 随机选择表情,不再固定
+                mole.textContent = moleEmojis[Math.floor(Math.random() * moleEmojis.length)];
+
+                mole.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    if (moleGameActive && mole.classList.contains("active")) {
+                        hitMole(mole, hole);
+                    }
+                });
+
+                hole.appendChild(mole);
+                grid.appendChild(hole);
+            }
+        }
+
+        function startMoleGame() {
+            if (moleGameActive) return;
+            moleGameActive = true;
+            moleScore = 0;
+            moleTimeLeft = 30;
+            document.getElementById("moleScore").textContent = moleScore;
+            document.getElementById("moleTime").textContent = moleTimeLeft;
+
+            moleGameTimer = setInterval(() => {
+                moleTimeLeft--;
+                document.getElementById("moleTime").textContent = moleTimeLeft;
+                if (moleTimeLeft <= 0) {
+                    stopMoleGame();
+                    alert(`游戏结束！你打了 ${moleScore} 只地鼠！`);
+                    if (moleScore > document.getElementById("moleScoreDisplay").textContent) {
+                        document.getElementById("moleScoreDisplay").textContent = moleScore;
+                    }
+                }
+            }, 1000);
+
+            popMoleRandomly();
+        }
+
+        function popMoleRandomly() {
+            if (!moleGameActive) return;
+            const holes = document.querySelectorAll(".mole-hole");
+            const randomHole = holes[Math.floor(Math.random() * holes.length)];
+            const mole = randomHole.querySelector(".mole");
+
+            if (!mole.classList.contains("active")) {
+                // 每次出现时随机更换表情
+                mole.textContent = moleEmojis[Math.floor(Math.random() * moleEmojis.length)];
+                mole.classList.add("active");
+                setTimeout(() => mole.classList.remove("active"), 1000 + Math.random() * 1000);
+            }
+
+            setTimeout(popMoleRandomly, 600 + Math.random() * 800);
+        }
+
+        function hitMole(mole, hole) {
+            mole.classList.remove("active");
+            moleScore++;
+            document.getElementById("moleScore").textContent = moleScore;
+
+            const rect = hole.getBoundingClientRect();
+            for (let i = 0; i < 10; i++) {
+                const particle = document.createElement("div");
+                particle.style.position = "absolute";
+                particle.style.width = "8px";
+                particle.style.height = "8px";
+                particle.style.borderRadius = "50%";
+                particle.style.backgroundColor = "#ff6600";
+                particle.style.left = `${rect.left + rect.width / 2}px`;
+                particle.style.top = `${rect.top + rect.height / 2}px`;
+                particle.style.pointerEvents = "none";
+                particle.style.zIndex = "200";
+
+                const angle = (i / 10) * Math.PI * 2;
+                const distance = 30 + Math.random() * 40;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+
+                particle.style.transition = "all 0.5s ease-out";
+                document.body.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.style.transform = `translate(${tx}px, ${ty}px)`;
+                    particle.style.opacity = "0";
+                }, 10);
+
+                setTimeout(() => {
+                    if (document.body.contains(particle)) document.body.removeChild(particle);
+                }, 500);
+            }
+
+            playHitSound();
+        }
+
+        function stopMoleGame() {
+            moleGameActive = false;
+            if (moleGameTimer) {
+                clearInterval(moleGameTimer);
+                moleGameTimer = null;
+            }
+        }
+
+        // ==================== 烟花（真实音效） ====================
+        function launchFireworks() {
+            checkAchievement('firework', 1);
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createFirework(), i * 300);
+            }
+        }
+
+        function createFirework() {
+            const container = document.getElementById("fireworksContainer");
+            const x = 20 + Math.random() * 60;
+            const y = 20 + Math.random() * 40;
+            const colors = ["#FF3333", "#FFCC33", "#33FF57", "#3399FF", "#CC33FF", "#FF66FF", "#FFFFFF"];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+
+            const rocket = document.createElement("div");
+            rocket.className = "firework";
+            rocket.style.backgroundColor = color;
+            rocket.style.left = `${x}%`;
+            rocket.style.bottom = "0";
+            rocket.style.transition = "bottom 1s ease-out";
+            container.appendChild(rocket);
+
+            setTimeout(() => {
+                rocket.style.bottom = `${y + 30}%`;
+            }, 10);
+
+            setTimeout(() => {
+                container.removeChild(rocket);
+                explodeFirework(x, y + 30, color);
+                playRealisticFireworkSound(); // 真实烟花音效
+            }, 1000);
+        }
+
+        function explodeFirework(x, y, color) {
+            const container = document.getElementById("fireworksContainer");
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement("div");
+                particle.className = "firework";
+                particle.style.backgroundColor = color;
+                particle.style.left = `${x}%`;
+                particle.style.top = `${y}%`;
+                particle.style.boxShadow = `0 0 10px ${color}`;
+
+                const angle = (i / particleCount) * Math.PI * 2;
+                const distance = 50 + Math.random() * 100;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+
+                particle.style.transition = "all 1.5s ease-out";
+                container.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.style.transform = `translate(${tx}px, ${ty}px)`;
+                    particle.style.opacity = "0";
+                }, 10);
+
+                setTimeout(() => {
+                    if (container.contains(particle)) container.removeChild(particle);
+                }, 1500);
+            }
+        }
+
+        // ==================== 弹幕系统 ====================
+        const barrageTexts = [
+            "文献怎么又看不懂啊！😭",
+            "数据跑不出来要疯了！🔥",
+            "导师又催进度了救命！💀"
+        ];
+
+        const getRandomColor = () => {
+            const colors = ["#FF3333", "#FFCC33", "#33FF57", "#3399FF", "#CC33FF"];
+            return colors[Math.floor(Math.random() * colors.length)];
+        };
+
+        const createBarrage = () => {
+            const barrage = document.createElement("div");
+            barrage.className = "barrage";
+            barrage.textContent = barrageTexts[Math.floor(Math.random() * barrageTexts.length)];
+            barrage.style.color = getRandomColor();
+            barrage.style.fontSize = `${18 + Math.random() * 12}px`;
+            barrage.style.top = `${Math.random() * (window.innerHeight - 60)}px`;
+            barrage.style.left = `${window.innerWidth}px`;
+            const duration = 8 + Math.random() * 7;
+            barrage.style.transition = `left ${duration}s linear`;
+
+            document.body.appendChild(barrage);
+            setTimeout(() => barrage.style.left = `${-barrage.offsetWidth}px`, 100);
+            setTimeout(() => {
+                if (document.body.contains(barrage)) document.body.removeChild(barrage);
+                createBarrage();
+            }, duration * 1000);
+        };
+
+        // ==================== 点击计数 ====================
+        document.addEventListener("click", () => {
+            totalClicks++;
+            checkAchievement('click', totalClicks);
+        });
+
+        // ==================== 音乐控制 ====================
+        const toggleBGMusic = () => {
+            if (!bgAudio) {
+                bgAudio = new Audio();
+                bgAudio.loop = true;
+                bgAudio.volume = 0.15;
+                // 小星星背景音乐
+                bgAudio.src = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+            }
+
+            if (audioPlaying) {
+                bgAudio.pause();
+                document.getElementById("audioBtn").textContent = "🔇";
+            } else {
+                bgAudio.play().catch(err => console.log("音乐播放失败"));
+                document.getElementById("audioBtn").textContent = "🔊";
+            }
+            audioPlaying = !audioPlaying;
+        };
+
+        document.getElementById("audioBtn").addEventListener("click", toggleBGMusic);
+
+        // ==================== 初始化 ====================
+        const init = () => {
+            createStars();
+            createBubbles();
+            createMusicVisualizer();
+            createFloatingEmojis();
+            updateMotivationalText();
+
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => createBarrage(), i * 300);
+            }
+
+            setInterval(() => showToxicQuote(), 20000);
+
+            document.getElementById("rainbowTitle").addEventListener("click", (e) => {
+                if (e.shiftKey) {
+                    alert("🎉 恭喜你发现了隐藏彩蛋！\n\n所有游戏得分清零，重新开始！😈");
+                    balloonScore = bottleScore = snakeScore = moleScore = 0;
+                    document.getElementById("balloonScore").textContent = 0;
+                    document.getElementById("bottleScore").textContent = 0;
+                    document.getElementById("snakeScoreDisplay").textContent = 0;
+                    document.getElementById("moleScoreDisplay").textContent = 0;
+                    launchFireworks();
+                }
+            });
+
+            // 默认加载梦幻主题
+            changeTheme('dream');
+        };
+
+        // ==================== 事件监听 ====================
+        document.getElementById("closeBtn").addEventListener("click", () => {
+            if (confirm("确定要离开这个解压神器吗？😢")) {
+                window.close();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "F5" || (e.ctrlKey && e.key === "r") || (e.metaKey && e.key === "r")) {
+                e.preventDefault();
+            }
+        });
+
+        // ==================== 启动 ====================
+        window.addEventListener("load", () => {
+            init();
+            setTimeout(() => {
+                launchFireworks();
+                showToxicQuote();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
